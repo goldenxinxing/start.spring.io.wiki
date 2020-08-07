@@ -12,3 +12,10 @@ cd baseframework.start.io
 ./mvnw clean install -Dmaven.test.skip=true
 cd start-site
 $ ../mvnw spring-boot:run
+
+容器化：
+将第二步中构建好之后的jar包拷贝到docker目录下，并在该目录执行build命令
+
+docker build -t init-bf-yyyy-MM-dd-random .
+# 接下来执行push命令（docker-server的远程仓库中）
+docker push init-bf-yyyy-MM-dd-random
